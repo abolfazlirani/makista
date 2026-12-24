@@ -1,0 +1,8 @@
+/* System Settings, Focus: macOS reads these without running Makista. */
+"Show in Makista’s Island" = "نمایش در جزیرهٔ مکیستا";
+"The Island tells you when this Focus starts and ends." = "جزیره شروع و پایان این حالت تمرکز را به شما می‌گوید.";
+"Name" = "نام";
+"What the Island calls this Focus." = "نامی که جزیره برای این حالت تمرکز نشان می‌دهد.";
+"Show it" = "نشان بده";
+"Shown in the Island" = "در جزیره نشان داده می‌شود";
+"Turn on “Show it”" = "«نشان بده» را روشن کنید";

@@ -1,0 +1,21 @@
+// The App Store edition: the same sources in a sandbox, without the parts Apple's rules leave no room for.
+// It has one language, so it is only built from the copy that Tools/edition.py makes. Tools/store.sh does both.
+#include "Makista.xcconfig"
+PRODUCT_BUNDLE_IDENTIFIER = app.makista.store
+// Its own number: the App Store takes no betas, and 0.9 reads as one.
+MARKETING_VERSION = 1.0
+INFOPLIST_FILE = Config/Store-Info.plist
+CODE_SIGN_ENTITLEMENTS = Config/Store.entitlements
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = APPSTORE
+SWIFT_OBJC_BRIDGING_HEADER =
+DEAD_CODE_STRIPPING = YES
+
+// Whole files that stay out. Smaller differences are #if APPSTORE in the file itself.
+MK_OUT_PAD = */Makista/Trackpad/* Permission.swift SystemControls.swift Makista-Bridging-Header.h PadKit PadKit.o
+MK_OUT_LATER = */Makista/Windows/* */Makista/MenuBar/*
+MK_OUT_DOCK = DockGuard.swift DockAccess.swift DockHidingRule.swift
+MK_OUT_WIDGETS = DeveloperWidgets.swift SystemControlWidgets.swift AppearanceWidget.swift EmojiWords.swift
+MK_OUT_ISLAND = IslandTerminalScreen.swift IslandTerminalSession.swift IslandTerminalView.swift IslandBrightness.swift
+MK_OUT_SERVICES = DataLyrics.swift ToolRunner.swift DataAIUsage.swift DataGit.swift DataGitHub.swift DataMachines.swift SystemPorts.swift SystemHeatSensors.swift
+MK_OUT_TESTS = SelfTest.swift LiveTest.swift LiveDockTest.swift WidgetChecks.swift DockTest.swift DockTestGuard.swift DockTestStage.swift DockPictures.swift PosterPictures.swift IslandCheckWork.swift
+EXCLUDED_SOURCE_FILE_NAMES = $(MK_OUT_PAD) $(MK_OUT_LATER) $(MK_OUT_DOCK) $(MK_OUT_WIDGETS) $(MK_OUT_ISLAND) $(MK_OUT_SERVICES) $(MK_OUT_TESTS) */Makista/Resources/PrivacyInfo.xcprivacy

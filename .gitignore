@@ -1,0 +1,8 @@
+.DS_Store
+.build/
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+# The signing identity of one Mac.
+Config/Local.xcconfig
