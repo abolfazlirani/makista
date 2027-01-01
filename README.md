@@ -66,6 +66,8 @@ Put windows side by side with a shortcut, by dragging them to an edge of the scr
 
 Processor, memory, network, battery, the next event, timers and more. Each reading has its own look and opens a panel, and several can be combined into one. Off until you turn it on.
 
+The menu of Makista's own icon can also wake another computer over the network (Wake-on-LAN) and tell you when it is on. Add it in Sources, under Computers to Wake.
+
 ## Makista, the guide
 
 ![This is Makista: five pebbles, calm, happy, looking aside, looking up and asleep](Docs/images/posters/guide-en.jpg)
@@ -98,6 +100,7 @@ What goes to the network, and when:
 | Spotify cover art | Only if you turn it on | A request for the picture's address |
 | GitHub | Only if you turn it on | Requests made by GitHub's own tool, `gh`, with the account you signed in to there |
 | Addresses you add | While something on screen shows them | A plain request to that address |
+| Computers you add under Computers to Wake | When you open the menu of Makista's icon, or press a button for one | A question to the service you chose, such as Remote Desktop, and the packet that wakes it. For a computer on the same network, that packet goes to every device on it and holds the computer's hardware address |
 | Response Time in the Menu Bar | Only if you add that item, while it is shown | One small ping to the address set there, 1.1.1.1 unless you change it |
 
 As with any request, the server sees your IP address. Makista sends no cookies with its own requests. Links, Shortcuts and commands that you run yourself, for example in the Island's terminal, do whatever they do.
@@ -133,7 +136,7 @@ macOS asks for each of these separately. You can refuse any of them; only the pa
 | Reminders | Showing what is due in the Menu Bar, and ticking it off when you ask. |
 | Camera | The Mirror, only while it is open. Nothing is recorded. |
 | Location | Sunrise and sunset in the Menu Bar, if you press the button for it. Makista keeps a rough place, on your Mac only. |
-| Local network | Checking addresses you add yourself, such as a server at home. |
+| Local network | Checking the addresses and waking the computers that you add yourself. |
 | Pasteboard | The clipboard history, if you turn it on. Newer versions of macOS ask about this. |
 | Folders | Showing a folder such as Downloads or Desktop that you put in the Dock or choose in Sources. |
 | Login items | Opening at login. Hiding the Mac's Dock needs it, so that the Dock can come back after a power cut. |

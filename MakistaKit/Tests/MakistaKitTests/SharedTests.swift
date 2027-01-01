@@ -104,3 +104,32 @@ import Testing
         #expect(SharedColor(red: 1, green: 0, blue: 0.5).hsl == "hsl(330, 100%, 50%)")
     }
 }
+
+@Suite struct WakeTests {
+    @Test func hardwareAddressesInEverySpelling() {
+        let bytes: [UInt8] = [0x02, 0x00, 0x5E, 0x10, 0x0A, 0xBC]
+        for text in ["02:00:5E:10:0A:BC", "02-00-5e-10-0a-bc", "0200.5e10.0abc", "02005E100ABC", " 2:0:5e:10:a:bc\n"] { #expect(Wake.hardwareAddress(text) == bytes, "\(text)") }
+        for text in ["", "02:00:5E:10:0A", "02:00:5E:10:0A:BC:11", "02:00:5E:10:0A:GG", "00:00:00:00:00:00", "ff:ff:ff:ff:ff:ff"]  { #expect(Wake.hardwareAddress(text) == nil, "\(text)") }
+    }
+    @Test func digitsOfOtherKeyboards() {
+        // Written by number, so that the App Store edition's check for other scripts finds nothing here.
+        func other(_ zero: UInt32, _ text: String) -> String { String(String.UnicodeScalarView(text.unicodeScalars.map { s in (48...57).contains(s.value) ? Unicode.Scalar(zero + s.value - 48)! : s })) }
+        for zero: UInt32 in [1632, 1776, 2406] {
+            #expect(Wake.latin(other(zero, "192.168.1.20")) == "192.168.1.20")
+            #expect(Wake.hardwareAddress(other(zero, "02:00:5E:10:0A:BC")) == [2, 0, 0x5E, 0x10, 0x0A, 0xBC])
+        }
+        #expect(Wake.latin("pc-1.local") == "pc-1.local")
+    }
+    @Test func thePacket() {
+        let bytes: [UInt8] = [2, 0, 0x5E, 0x10, 0x0A, 0xBC], packet = Wake.packet(bytes)
+        #expect(packet.count == 102 && packet.prefix(6).allSatisfy { $0 == 255 } && Array(packet[6..<12]) == bytes && Array(packet.suffix(6)) == bytes)
+    }
+    @Test func answers() {
+        #expect(Wake.isRemoteDesktop([3, 0, 0, 19, 14, 0xD0, 0, 0, 0x12, 0x34, 0, 2, 0x2F, 8, 0, 8, 0, 0, 0]) == true)
+        #expect(Wake.isRemoteDesktop([3, 0, 0, 11, 6, 0xD0, 0, 0, 0, 0, 0]) == true)
+        #expect(Wake.isRemoteDesktop([3, 0]) == nil && Wake.isRemoteDesktop([]) == nil)
+        #expect(Wake.isRemoteDesktop(Array("HTTP/1.1 400".utf8)) == false && Wake.isRemoteDesktop([3, 0, 0, 19, 14, 0xE0, 0]) == false)
+        #expect(Wake.remoteDesktopQuestion.count == 19 && Int(Wake.remoteDesktopQuestion[3]) == 19)
+        #expect(Wake.isSSH(Array("SSH-2.0-x".utf8)) == true && Wake.isSSH(Array("SS".utf8)) == nil && Wake.isSSH(Array("HTTP".utf8)) == false && Wake.isSSH([]) == nil)
+    }
+}

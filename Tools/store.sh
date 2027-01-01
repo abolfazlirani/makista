@@ -28,7 +28,7 @@ scan() {
       strings -a -arch $arch "$x" | grep -F "$found" > /dev/null || say "$arch, no link to $found"
     done
     # Test code has no place in it either.
-    found=$(nm -a -arch $arch "$x" 2>/dev/null | grep -E 'SelfTest|StoreTest|StoreChecks|StoreStage|WidgetShots|IslandCheck|DockTest' | head -3 || true)
+    found=$(nm -a -arch $arch "$x" 2>/dev/null | grep -E 'SelfTest|StoreTest|StoreChecks|StoreStage|WidgetShots|IslandCheck|DockTest|WakeNetwork|WakeData|WakeMenu|remoteDesktopQuestion' | head -3 || true)
     [ -z "$found" ] || say "$arch, test code: ${found//$'\n'/ | }"
   done
   # Only Apple's own libraries, and none of the private ones.

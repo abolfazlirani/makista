@@ -108,7 +108,7 @@ struct WindowPreviewView: View {
         return (host, size)
     }
 
-    func show(_ text: String, isGood: Bool) {
+    func show(_ text: String, isGood: Bool, seconds: Double? = nil) {
         hiding?.cancel()
         let (host, size) = Self.host(text, isGood: isGood), panel = panel ?? WindowPreviewPanel.make(.statusBar), mouse = NSEvent.mouseLocation
         self.panel = panel
@@ -119,7 +119,7 @@ struct WindowPreviewView: View {
         panel.orderFrontRegardless()
         // More words take longer to read.
         hiding = Task {
-            try? await Task.sleep(for: .seconds(max(2.5, Double(text.count) / 16)))
+            try? await Task.sleep(for: .seconds(seconds ?? max(2.5, Double(text.count) / 16)))
             guard !Task.isCancelled else { return }
             await NSAnimationContext.runAnimationGroup { $0.duration = 0.15; panel.animator().alphaValue = 0 }
             guard !Task.isCancelled else { return }

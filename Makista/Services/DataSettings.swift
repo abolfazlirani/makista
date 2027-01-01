@@ -116,6 +116,8 @@ struct DataSettings: Codable, Equatable {
     var gitHub = GitHub()
     var containers = Containers()
     var simulators = Simulators()
+    /// Those Makista can wake from its menu.
+    var computers: [WakeComputer] = []
     #endif
     var endpoints: [Endpoint] = []
     var downloads = Downloads()

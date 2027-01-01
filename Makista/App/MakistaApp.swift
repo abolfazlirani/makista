@@ -64,6 +64,10 @@ import SwiftUI
                 Task { await WidgetShots.run(arguments[i + 1]); fflush(stdout); exit(0) }
                 return
             }
+            if arguments.contains("--wake") {
+                Task { await WakeCheck.run(arguments[i + 1]); fflush(stdout); exit(WakeCheck.failures == 0 ? 0 : 1) }
+                return
+            }
             if arguments.contains("--posters") {
                 Task { await PosterPictures.run(arguments[i + 1]); fflush(stdout); exit(0) }
                 return
@@ -248,6 +252,8 @@ import SwiftUI
         menuBar.state = Store.shared.settings.menuBar.enabled ? .on : .off
         menu.addItem(menuBar)
         if let windows = WindowsController.shared.menuItem() { menu.addItem(.separator()); menu.addItem(windows) }
+        let computers = WakeMenu.shared.menuItems()
+        if !computers.isEmpty { menu.addItem(.separator()); computers.forEach(menu.addItem) }
         #endif
         menu.addItem(.separator())
         let open = NSMenuItem(title: t("Settings…", "تنظیمات…"), action: #selector(showWindow), keyEquivalent: ",")
@@ -255,6 +261,10 @@ import SwiftUI
         menu.addItem(open)
         menu.addItem(NSMenuItem(title: t("Quit Makista", "خروج از مکیستا"), action: #selector(NSApplication.terminate), keyEquivalent: "q"))
     }
+
+    #if !APPSTORE
+    func menuWillOpen(_ menu: NSMenu) { WakeMenu.shared.menuWillOpen() }
+    #endif
 
     @objc private func toggleDock() { Store.shared.settings.dock.enabled.toggle() }
     #if !APPSTORE

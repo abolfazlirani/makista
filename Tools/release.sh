@@ -19,9 +19,9 @@ else
   run $XC -archivePath "$ARCHIVE" -allowProvisioningUpdates CODE_SIGN_STYLE=Automatic DEVELOPMENT_TEAM="$MAKISTA_TEAM" CODE_SIGN_IDENTITY="Apple Development" archive -quiet
   # Sends it to Apple's check and waits for the answer, usually a few minutes.
   options upload; run xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportPath "$OUT/upload" -exportOptionsPlist "$OUT/upload.plist" -allowProvisioningUpdates
-  for i in {1..60}; do
+  for i in {1..240}; do
     xcodebuild -exportNotarizedApp -archivePath "$ARCHIVE" -exportPath "$OUT/app" > $D.log 2>&1 && break
-    [ $i = 60 ] && { echo "No answer from Apple yet."; tail -4 $D.log; exit 1 }; sleep 30
+    [ $i = 240 ] && { echo "No answer from Apple yet."; tail -4 $D.log; exit 1 }; sleep 30
   done
   APP=$OUT/app/Makista.app; xcrun stapler validate -q "$APP"; spctl --assess --type execute "$APP"
 fi

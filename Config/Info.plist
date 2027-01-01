@@ -19,7 +19,7 @@
 <key>NSRemindersFullAccessUsageDescription</key><string>Makista shows what is due today and ticks it off when you ask. Your reminders stay on this Mac.</string>
 <key>NSLocationUsageDescription</key><string>Makista works out sunrise and sunset where this Mac is. It keeps only a rough place, on this Mac.</string>
 <key>NSCameraUsageDescription</key><string>Makista shows you in the Mirror while you keep it open. Nothing is recorded.</string>
-<key>NSLocalNetworkUsageDescription</key><string>Makista checks the addresses you add yourself, such as a server at home.</string>
+<key>NSLocalNetworkUsageDescription</key><string>Makista checks the addresses and wakes the computers that you add yourself.</string>
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict>
 <key>NSPrincipalClass</key><string>NSApplication</string>
 </dict></plist>

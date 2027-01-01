@@ -138,6 +138,16 @@ private struct PersonalSources: View {
         }
         #endif
 
+        #if !APPSTORE
+        Section {
+            ForEach($settings.computers) { $computer in WakeComputerRow(computer: $computer) { WakeData.shared.stop(computer.id); settings.computers.removeAll { $0.id == computer.id } } }
+            Button(t("Add a Computer", "افزودن کامپیوتر"), systemImage: "plus") { settings.computers.append(WakeComputer()) }
+        } header: { Text(t("Computers to Wake", "کامپیوترهایی که بیدار شوند")) } footer: {
+            Text(t("Each gets a line in the menu of Makista’s icon. One click wakes it and waits until it answers. In that computer, turn on Wake-on-LAN and the service to ask; Windows Home has no Remote Desktop. The hardware address is that of its network card, usually the one with the cable.",
+                   "هرکدام یک خط در منوی آیکون مکیستا می‌گیرد. با یک کلیک بیدارش می‌کند و منتظر جوابش می‌ماند. در آن کامپیوتر Wake-on-LAN و سرویسی را که باید جواب بدهد روشن کنید؛ ویندوز Home ریموت دسکتاپ ندارد. نشانی سخت‌افزاری مال کارت شبکهٔ آن است، معمولاً همان که کابل دارد."))
+        }
+        #endif
+
         Section(t("Downloads", "دانلودها")) {
             LabeledContent(settings.downloads.folder?.name ?? t("No folder chosen", "پوشه‌ای انتخاب نشده")) {
                 HStack {
@@ -283,13 +293,26 @@ private struct CopyLine: View {
 }
 #endif
 
+/// For what is written from left to right in every language. Its title stays where the page's other titles are.
+struct LatinField: View {
+    let title: String
+    @Binding var text: String
+    let example: String
+    @Environment(\.layoutDirection) private var page
+    var body: some View {
+        LabeledContent(title) {
+            TextField(title, text: $text, prompt: Text(verbatim: example)).labelsHidden().multilineTextAlignment(page == .rightToLeft ? .leading : .trailing).environment(\.layoutDirection, .leftToRight)
+        }
+    }
+}
+
 private struct EndpointRow: View {
     @Binding var endpoint: Endpoint
     let remove: () -> Void
 
     var body: some View {
         DisclosureGroup {
-            TextField(t("Address", "نشانی"), text: $endpoint.address, prompt: Text(verbatim: "https://")).environment(\.layoutDirection, .leftToRight)
+            LatinField(title: t("Address", "نشانی"), text: $endpoint.address, example: "https://")
             TextField(t("Name", "نام"), text: $endpoint.name)
             Picker(t("Method", "روش"), selection: $endpoint.method) { ForEach(Endpoint.Method.allCases, id: \.self) { Text(verbatim: $0.rawValue).tag($0) } }
             TextField(t("Expected code (0 for any success)", "کد مورد انتظار (۰ یعنی هر پاسخ موفق)"), value: $endpoint.expected, format: .number.grouping(.never))

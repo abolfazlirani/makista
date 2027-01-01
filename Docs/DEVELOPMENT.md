@@ -20,12 +20,13 @@ Tools/listing.sh    # lengths and language of the App Store texts, sizes of the 
 
 | Command | Covers |
 | --- | --- |
-| `swift test` in `MakistaKit` | 38 unit tests for both libraries: layouts, shapes, the pad's states, the Dock's journal, lenient reading |
+| `swift test` in `MakistaKit` | 42 unit tests for both libraries: layouts, shapes, the pad's states, the Dock's journal, lenient reading, the packet and the answers for waking a computer |
 | `--selftest` | The trackpad controller with made-up fingers; changes volume and brightness for a moment and puts them back |
 | `--docktest --snapshot DIR` | Layout, hiding rules, drag and drop, and the Dock guard with settings in memory, crashes included |
 | `--snapshot DIR --island PART` | `shell`, `work`, `pills`, `apps` and more, with pictures |
 | `--snapshot DIR --widgets` | The widgets; with `MK_WIDGETS=check` their sums, dates and the calculator |
 | `--snapshot DIR --window` | Every settings page in both languages and two heights must fit the window; Makista's moods |
+| `--snapshot DIR --wake` | Waking a computer, against a made-up one on this Mac |
 | `--snapshot DIR --posters` | No checks: the Dock and the Island in both languages, sharp and on a clear ground, for the posters in the README |
 | `--livetest LOG [--dock]` | The real screen, through `Tools/live.sh` |
 
